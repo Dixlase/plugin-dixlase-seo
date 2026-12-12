@@ -46,6 +46,12 @@ class EditorSectionTest extends TestCase
     {
         parent::setUp();
         app()->setLocale('en');
+
+        // The plugin's provider is not booted in this suite; register its
+        // components and translations as the other tests do.
+        Blade::anonymousComponentPath(base_path('plugins/DixlaseSEO/resources/views/components'), 'dixlase-seo');
+        $this->app['view']->addNamespace('dixlase-seo', base_path('plugins/DixlaseSEO/resources/views'));
+        $this->app['translator']->addNamespace('dixlase-seo', base_path('plugins/DixlaseSEO/lang'));
     }
 
     public function test_an_empty_section_says_nothing_is_set(): void
