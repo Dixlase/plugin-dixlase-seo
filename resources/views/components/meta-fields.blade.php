@@ -42,6 +42,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     - ogpMedia (?Media): Media model for preview display
     - fieldPrefix (string, default 'seo_meta'): Prefix for form field names
     - sectionTitle (?string): Section heading text (if not specified, uses default translation key)
+    - showHeading (bool, default true): Show the heading; false inside a section that has its own title
 --}}
 
 @props([
@@ -50,12 +51,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     'ogpMedia' => null,
     'fieldPrefix' => 'seo_meta',
     'sectionTitle' => null,
+    'showHeading' => true,
 ])
 
 <div class="space-y-4">
-    <h3 class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-        <i class="fas fa-search mr-1"></i>{{ $sectionTitle ?? __('dixlase-seo::components/meta-fields.section_title') }}
-    </h3>
+    @if ($showHeading)
+        <h3 class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <i class="fas fa-search mr-1"></i>{{ $sectionTitle ?? __('dixlase-seo::components/meta-fields.section_title') }}
+        </h3>
+    @endif
 
     <div>
         <x-form-label

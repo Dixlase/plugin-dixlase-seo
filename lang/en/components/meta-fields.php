@@ -36,4 +36,6 @@ return [
     'description_help' => 'Description shown in search engine results. 160 characters or fewer is recommended. The site-wide default is used when left empty.',
     'ogp_media' => 'OGP Image',
     'ogp_media_help' => 'Image displayed when this page is shared on social media. Recommended size: 1200x630px. The site-wide default is used when left empty.',
+    'summary_set' => 'Set',
+    'summary_none' => 'Not set',
 ];
