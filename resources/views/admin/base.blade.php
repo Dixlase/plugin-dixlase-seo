@@ -82,6 +82,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             </div>
 
             <div>
+                <x-form-label for="default_ogp_image_alt" :text="__('dixlase-seo::admin/dixlase-seo/base.default_ogp_image_alt')" class="mb-1" />
+                <x-form-text
+                    name="default_ogp_image_alt"
+                    :value="old('default_ogp_image_alt', $settings['default_ogp_image_alt'] ?? '')"
+                />
+                <x-form-help-text :text="__('dixlase-seo::admin/dixlase-seo/base.default_ogp_image_alt_help')" />
+                <x-form-error :messages="$errors->get('default_ogp_image_alt')" />
+            </div>
+
+            <div>
                 <x-form-label for="twitter_card_type" :text="__('dixlase-seo::admin/dixlase-seo/base.twitter_card_type')" class="mb-1" />
                 <x-form-radio-card-group
                     name="twitter_card_type"
@@ -100,6 +110,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     placeholder="username"
                 />
                 <x-form-help-text :text="__('dixlase-seo::admin/dixlase-seo/base.twitter_site_help')" />
+            </div>
+
+            <div>
+                <x-form-label for="fb_app_id" :text="__('dixlase-seo::admin/dixlase-seo/base.fb_app_id')" class="mb-1" />
+                <x-form-text
+                    name="fb_app_id"
+                    :value="old('fb_app_id', $settings['fb_app_id'] ?? '')"
+                    inputmode="numeric"
+                />
+                <x-form-help-text :text="__('dixlase-seo::admin/dixlase-seo/base.fb_app_id_help')" />
+                <x-form-error :messages="$errors->get('fb_app_id')" />
             </div>
         </div>
     </section>

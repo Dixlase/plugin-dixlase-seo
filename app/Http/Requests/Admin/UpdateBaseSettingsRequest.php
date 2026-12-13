@@ -54,8 +54,12 @@ class UpdateBaseSettingsRequest extends FormRequest
             'default_title' => ['nullable', 'string', 'max:100'],
             'default_description' => ['nullable', 'string', 'max:300'],
             'default_ogp_image' => ['nullable', 'integer', 'exists:media,id'],
+            'default_ogp_image_alt' => ['nullable', 'string', 'max:200'],
             'twitter_card_type' => ['required', Rule::in(['summary', 'summary_large_image'])],
             'twitter_site' => ['nullable', 'string', 'max:100'],
+            // Meta app IDs are numeric: rejecting anything else catches a
+            // pasted App Secret or URL at the form.
+            'fb_app_id' => ['nullable', 'regex:/^\d{1,32}$/'],
             'organization_name' => ['nullable', 'string', 'max:200'],
             'organization_logo' => ['nullable', 'integer', 'exists:media,id'],
             'organization_url' => ['nullable', 'url', 'max:500'],

@@ -38,7 +38,8 @@ use Plugins\DixlaseSEO\App\Models\DixlaseSeoSetting;
 
 /**
  * Primary-locale value source for the DixlaseSEO plugin's translatable
- * site-wide settings (currently `default_title` and `default_description`).
+ * site-wide settings (currently `default_title`, `default_description` and
+ * `default_ogp_image_alt`).
  *
  * Registered in plugin.json as the `provider` for the
  * `dixlase-seo:settings` singleton type. The extension that provides the

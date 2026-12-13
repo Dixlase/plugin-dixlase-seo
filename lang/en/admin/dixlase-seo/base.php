@@ -48,12 +48,16 @@ return [
     // OGP settings
     'default_ogp_image' => 'Default OGP Image',
     'default_ogp_image_help' => 'Default image displayed when shared on social media. Recommended: 1200x630px',
+    'default_ogp_image_alt' => 'Default OGP Image Alt Text',
+    'default_ogp_image_alt_help' => 'Describes the default image for screen readers on social media (og:image:alt). When empty, the image\'s own alt text from the media library is used. Can be translated per language.',
     'twitter_card_type' => 'X Card Type',
     'twitter_card_type_help' => 'Card display format when shared on X (formerly Twitter). Based on the Twitter Cards specification.',
     'twitter_card_summary' => 'Summary (small card)',
     'twitter_card_summary_large' => 'Summary Large Image (large card)',
     'twitter_site' => 'X Account',
     'twitter_site_help' => 'X (formerly Twitter) account name associated with the site (without @).',
+    'fb_app_id' => 'Facebook App ID',
+    'fb_app_id_help' => 'Numeric ID of a Meta app (fb:app_id). It only links shares to that app for Facebook\'s domain insights; share cards look the same without it, even though Facebook\'s Sharing Debugger lists it as missing.',
 
     // Organization info
     'organization_name' => 'Organization Name',
