@@ -10,7 +10,7 @@ SEO optimization for Dixlase: site-wide meta tags, OGP and X (Twitter) Card outp
 
 ## Features
 
-- **Meta tags** — Site-wide title separator and default meta description, injected into front-end responses automatically.
+- **Meta tags** — A site-wide default meta description, injected into front-end responses automatically.
 - **OGP / X (Twitter) Card** — Default OGP image and type, plus X Card type (summary / summary_large_image) and site account.
 - **Organization JSON-LD** — Structured data (name, logo, URL) for richer search results.
 - **XML sitemap** — Auto-generated sitemap with configurable change frequency and priority, served at `/sitemap.xml`.

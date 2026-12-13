@@ -188,7 +188,6 @@ class DixlaseSeoAdminSettingsTest extends TestCase
     private function basePayload(array $overrides = []): array
     {
         return array_merge([
-            'title_separator' => '|',
             'default_description' => '',
             'default_ogp_image' => '',
             'twitter_card_type' => 'summary_large_image',
@@ -296,11 +295,28 @@ class DixlaseSeoAdminSettingsTest extends TestCase
     public function test_admin_can_save_base_settings(): void
     {
         $this->actingAs($this->admin, 'member')
-            ->patch($this->baseUrl, $this->basePayload(['title_separator' => '-']))
+            ->patch($this->baseUrl, $this->basePayload(['twitter_site' => 'dixlase']))
             ->assertRedirect()
             ->assertSessionHas('success');
 
-        $this->assertSame('-', DixlaseSeoSetting::getValue('title_separator'));
+        $this->assertSame('dixlase', DixlaseSeoSetting::getValue('twitter_site'));
+    }
+
+    public function test_title_separator_is_no_longer_offered_or_saved(): void
+    {
+        // Core's page-title builder owns the separator (#96); the plugin's
+        // own field was read by nothing.
+        $this->actingAs($this->admin, 'member')
+            ->get($this->baseUrl)
+            ->assertOk()
+            ->assertDontSee('name="title_separator"', false);
+
+        $this->actingAs($this->admin, 'member')
+            ->patch($this->baseUrl, $this->basePayload(['title_separator' => '-']))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertNull(DixlaseSeoSetting::getValue('title_separator'));
     }
 
     public function test_can_save_default_description(): void
@@ -321,11 +337,11 @@ class DixlaseSeoAdminSettingsTest extends TestCase
 
     public function test_base_settings_are_loaded_from_database(): void
     {
-        DixlaseSeoSetting::setValue('title_separator', '>>');
+        DixlaseSeoSetting::setValue('twitter_site', 'dixlase');
 
         $response = $this->actingAs($this->admin, 'member')->get($this->baseUrl);
 
-        $this->assertSame('>>', $response->viewData('settings')['title_separator']);
+        $this->assertSame('dixlase', $response->viewData('settings')['twitter_site']);
     }
 
     public function test_invalid_twitter_card_type_fails_validation(): void

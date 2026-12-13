@@ -42,16 +42,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         </h2>
         <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 space-y-6">
             <div>
-                <x-form-label for="title_separator" :text="__('dixlase-seo::admin/dixlase-seo/base.title_separator')" :required="true" class="mb-1" />
-                <x-form-text
-                    name="title_separator"
-                    :value="old('title_separator', $settings['title_separator'] ?? '|')"
-                    required
-                />
-                <x-form-help-text :text="__('dixlase-seo::admin/dixlase-seo/base.title_separator_help')" />
-            </div>
-
-            <div>
                 <x-form-label for="default_title" :text="__('dixlase-seo::admin/dixlase-seo/base.default_title')" class="mb-1" />
                 <x-form-text
                     name="default_title"

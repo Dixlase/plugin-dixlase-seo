@@ -51,7 +51,6 @@ class UpdateBaseSettingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title_separator' => ['required', 'string', 'max:10'],
             'default_title' => ['nullable', 'string', 'max:100'],
             'default_description' => ['nullable', 'string', 'max:300'],
             'default_ogp_image' => ['nullable', 'integer', 'exists:media,id'],
