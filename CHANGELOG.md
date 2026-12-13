@@ -5,6 +5,22 @@ All notable changes to the Dixlase SEO plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.2.12] — 2026-12-13
+
+Version 0.2.12 is named by the maintainer; it collects every change since 0.2.11 (#90, #92).
+
+### Added
+
+- `<x-dixlase-seo::editor-section>`: the whole SEO section of a content editor's sidebar — the
+  title and icon, a "Set" / "Not set" summary, the error fields and the meta fields — so an editor
+  no longer builds it by hand. It takes the form data in the shape core's `ContentSeoMeta`
+  returns. `meta-fields` gains `showHeading` (default `true`); existing callers are unchanged
+  (#92, fixes #91).
+
+### Development
+
+- The tests run on the newest LTS and the supported floor of MySQL and MariaDB (#90).
+
 ## [0.2.11] — 2026-11-09
 
 ### Development
