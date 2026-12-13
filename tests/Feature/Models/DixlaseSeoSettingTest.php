@@ -102,12 +102,12 @@ class DixlaseSeoSettingTest extends TestCase
      */
     public function test_set_value_updates_existing_setting(): void
     {
-        DixlaseSeoSetting::setValue('title_separator', '|');
-        DixlaseSeoSetting::setValue('title_separator', '-');
+        DixlaseSeoSetting::setValue('twitter_site', '|');
+        DixlaseSeoSetting::setValue('twitter_site', '-');
 
-        $this->assertSame('-', DixlaseSeoSetting::getValue('title_separator'));
+        $this->assertSame('-', DixlaseSeoSetting::getValue('twitter_site'));
         // 重複レコードが作成されないこと
-        $this->assertSame(1, DixlaseSeoSetting::where('name', 'title_separator')->count());
+        $this->assertSame(1, DixlaseSeoSetting::where('name', 'twitter_site')->count());
     }
 
     /**
@@ -136,12 +136,12 @@ class DixlaseSeoSettingTest extends TestCase
     public function test_set_many_saves_multiple_settings(): void
     {
         DixlaseSeoSetting::setMany([
-            'title_separator' => '|',
+            'twitter_site' => '|',
             'default_description' => 'サイトの説明文',
             'twitter_card_type' => 'summary_large_image',
         ]);
 
-        $this->assertSame('|', DixlaseSeoSetting::getValue('title_separator'));
+        $this->assertSame('|', DixlaseSeoSetting::getValue('twitter_site'));
         $this->assertSame('サイトの説明文', DixlaseSeoSetting::getValue('default_description'));
         $this->assertSame('summary_large_image', DixlaseSeoSetting::getValue('twitter_card_type'));
     }
@@ -151,14 +151,14 @@ class DixlaseSeoSettingTest extends TestCase
      */
     public function test_set_many_updates_existing_settings(): void
     {
-        DixlaseSeoSetting::setValue('title_separator', '|');
+        DixlaseSeoSetting::setValue('twitter_site', '|');
 
         DixlaseSeoSetting::setMany([
-            'title_separator' => '-',
+            'twitter_site' => '-',
             'sitemap_enabled' => '0',
         ]);
 
-        $this->assertSame('-', DixlaseSeoSetting::getValue('title_separator'));
+        $this->assertSame('-', DixlaseSeoSetting::getValue('twitter_site'));
         $this->assertSame('0', DixlaseSeoSetting::getValue('sitemap_enabled'));
     }
 
@@ -167,15 +167,15 @@ class DixlaseSeoSettingTest extends TestCase
      */
     public function test_get_many_returns_multiple_settings(): void
     {
-        DixlaseSeoSetting::setValue('title_separator', '|');
+        DixlaseSeoSetting::setValue('twitter_site', '|');
         DixlaseSeoSetting::setValue('default_description', 'テスト説明文');
 
         $result = DixlaseSeoSetting::getMany([
-            'title_separator' => '/',
+            'twitter_site' => '/',
             'default_description' => '',
         ]);
 
-        $this->assertSame('|', $result['title_separator']);
+        $this->assertSame('|', $result['twitter_site']);
         $this->assertSame('テスト説明文', $result['default_description']);
     }
 
@@ -198,14 +198,14 @@ class DixlaseSeoSettingTest extends TestCase
      */
     public function test_get_many_mixes_saved_and_default_values(): void
     {
-        DixlaseSeoSetting::setValue('title_separator', '>>');
+        DixlaseSeoSetting::setValue('twitter_site', '>>');
 
         $result = DixlaseSeoSetting::getMany([
-            'title_separator' => '|',
+            'twitter_site' => '|',
             'nonexistent_key' => 'my_default',
         ]);
 
-        $this->assertSame('>>', $result['title_separator']);
+        $this->assertSame('>>', $result['twitter_site']);
         $this->assertSame('my_default', $result['nonexistent_key']);
     }
 
