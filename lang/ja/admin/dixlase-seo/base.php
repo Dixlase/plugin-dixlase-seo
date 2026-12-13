@@ -50,12 +50,16 @@ return [
     // OGP settings
     'default_ogp_image' => 'デフォルトOGP画像',
     'default_ogp_image_help' => 'SNSでシェアされたときに表示されるデフォルト画像です。推奨サイズ: 1200x630px',
+    'default_ogp_image_alt' => 'デフォルトOGP画像の代替テキスト',
+    'default_ogp_image_alt_help' => 'SNS でスクリーンリーダーが読み上げる、デフォルト画像の説明です（og:image:alt）。空のときは、メディアライブラリに登録された画像自身の代替テキストを使います。言語ごとに翻訳できます。',
     'twitter_card_type' => 'X Cardタイプ',
     'twitter_card_type_help' => 'X（旧Twitter）でシェアされたときのカード表示形式です。旧Twitter Cards仕様に基づきます。',
     'twitter_card_summary' => 'Summary（小さいカード）',
     'twitter_card_summary_large' => 'Summary Large Image（大きいカード）',
     'twitter_site' => 'X アカウント',
     'twitter_site_help' => 'サイトに関連付けるX（旧Twitter）のアカウント名です（@なし）。',
+    'fb_app_id' => 'Facebook アプリ ID',
+    'fb_app_id_help' => 'Meta のアプリの数字の ID です（fb:app_id）。Facebook のドメインインサイトのためにシェアをそのアプリへ結び付けるだけで、Facebook のシェアデバッガが「無い」と表示しても、シェアのカードの見た目は変わりません。',
 
     // Organization information
     'organization_name' => '組織名',

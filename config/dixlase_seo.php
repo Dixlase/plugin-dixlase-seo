@@ -53,6 +53,9 @@ return [
     // Default OGP image path (media library path)
     'default_ogp_image' => '',
 
+    // Alternative text for the default OGP image (og:image:alt). Translatable per locale.
+    'default_ogp_image_alt' => '',
+
     // OGP type (site-wide)
     'ogp_type' => 'website',
 
@@ -61,6 +64,9 @@ return [
 
     // Twitter username (without @)
     'twitter_site' => '',
+
+    // Facebook app ID (fb:app_id). Only used by Facebook's domain insights.
+    'fb_app_id' => '',
 
     // Organization name
     'organization_name' => '',

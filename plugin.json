@@ -55,6 +55,11 @@
                         "name": "default_description",
                         "type": "textarea",
                         "rules": "nullable|string|max:300"
+                    },
+                    {
+                        "name": "default_ogp_image_alt",
+                        "type": "text",
+                        "rules": "nullable|string|max:200"
                     }
                 ]
             }

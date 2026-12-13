@@ -303,6 +303,30 @@ class DixlaseSeoAdminSettingsTest extends TestCase
         $this->assertSame('-', DixlaseSeoSetting::getValue('title_separator'));
     }
 
+    public function test_can_save_fb_app_id_and_default_ogp_image_alt(): void
+    {
+        $this->actingAs($this->admin, 'member')
+            ->patch($this->baseUrl, $this->basePayload([
+                'fb_app_id' => '1234567890',
+                'default_ogp_image_alt' => 'Dixlase logo',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('1234567890', DixlaseSeoSetting::getValue('fb_app_id'));
+        $this->assertSame('Dixlase logo', DixlaseSeoSetting::getValue('default_ogp_image_alt'));
+    }
+
+    public function test_fb_app_id_must_be_digits(): void
+    {
+        foreach (['abc123', 'https://facebook.com/app/1', '0123abcdef0123abcdef0123abcdef01'] as $value) {
+            $this->actingAs($this->admin, 'member')
+                ->patch($this->baseUrl, $this->basePayload(['fb_app_id' => $value]))
+                ->assertSessionHasErrors('fb_app_id');
+        }
+
+        $this->assertNull(DixlaseSeoSetting::getValue('fb_app_id'));
+    }
+
     public function test_can_save_default_description(): void
     {
         $this->actingAs($this->admin, 'member')

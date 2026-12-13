@@ -126,8 +126,11 @@ class SeoMetaGenerator
             $lines[] = '<meta property="og:description" content="'.e($description).'">';
         }
 
-        $ogpImageUrl = $this->resolveOgpImageUrl($settings);
+        [$ogpImageUrl, $ogpImageAlt] = $this->resolveOgpImage($settings);
         $lines[] = '<meta property="og:image" content="'.e($ogpImageUrl).'">';
+        if ($ogpImageAlt !== '') {
+            $lines[] = '<meta property="og:image:alt" content="'.e($ogpImageAlt).'">';
+        }
 
         $lines[] = '<meta property="og:site_name" content="'.e(config('app.name', '')).'">';
 
@@ -149,6 +152,16 @@ class SeoMetaGenerator
         // than relying on X's og:image fallback, so the card image is
         // deterministic regardless of how the crawler resolves tags.
         $lines[] = '<meta name="twitter:image" content="'.e($ogpImageUrl).'">';
+        if ($ogpImageAlt !== '') {
+            $lines[] = '<meta name="twitter:image:alt" content="'.e($ogpImageAlt).'">';
+        }
+
+        // Facebook app ID. It only ties shares to a Meta app for Facebook's
+        // domain insights; the card renders the same without it.
+        $fbAppId = (string) ($settings['fb_app_id'] ?? '');
+        if ($fbAppId !== '') {
+            $lines[] = '<meta property="fb:app_id" content="'.e($fbAppId).'">';
+        }
 
         // Google Search Console verification
         $googleVerification = $settings['google_site_verification'] ?? '';
@@ -241,9 +254,16 @@ class SeoMetaGenerator
      * deleted, say) falls through to the next one rather than emitting an
      * empty `og:image`.
      *
+     * The alternative text travels with the image that won, so it always
+     * describes the image actually shown: a media row's own `alt_text`, or,
+     * for the site-wide default (steps 4 and 5), the localized
+     * `default_ogp_image_alt` setting first. A page's own image never
+     * borrows the default image's description.
+     *
      * @param  array<string, mixed>  $settings
+     * @return array{0: string, 1: string} The image URL and its alt text ('' when none)
      */
-    private function resolveOgpImageUrl(array $settings): string
+    private function resolveOgpImage(array $settings): array
     {
         $context = $this->context();
 
@@ -251,18 +271,49 @@ class SeoMetaGenerator
             $context?->getLocalizedOgpMediaId(),
             $context?->getOgpMediaId(),
             $context?->getFallbackOgpMediaId(),
-            $settings['default_ogp_image'] ?? '',
         ];
 
         foreach ($candidates as $candidate) {
-            $url = $this->resolveMediaUrl($candidate);
+            [$url, $alt] = $this->resolveMediaImage($candidate);
 
             if ($url !== '') {
-                return $url;
+                return [$url, $alt];
             }
         }
 
-        return url('assets/images/default-ogp.png');
+        $defaultAlt = trim((string) (dls_seo_localized_setting('default_ogp_image_alt') ?? ''));
+        [$url, $alt] = $this->resolveMediaImage($settings['default_ogp_image'] ?? '');
+
+        if ($url !== '') {
+            return [$url, $defaultAlt !== '' ? $defaultAlt : $alt];
+        }
+
+        return [url('assets/images/default-ogp.png'), $defaultAlt];
+    }
+
+    /**
+     * Resolve a media ID, URL or path to an absolute URL and, for a media row, its alt text.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function resolveMediaImage(mixed $value): array
+    {
+        if (empty($value)) {
+            return ['', ''];
+        }
+
+        if (is_numeric($value)) {
+            $repository = $this->mediaRepository ?? app(MediaRepositoryInterface::class);
+            $media = $repository->find((int) $value);
+            if ($media && $media->path) {
+                return [asset('storage/media/'.$media->path), trim((string) ($media->alt_text ?? ''))];
+            }
+
+            return ['', ''];
+        }
+
+        // A URL or path carries no alt text of its own.
+        return [$this->resolveImageUrl((string) $value), ''];
     }
 
     /**
@@ -275,29 +326,5 @@ class SeoMetaGenerator
         }
 
         return url($path);
-    }
-
-    /**
-     * Resolve media ID, URL, or path to absolute URL
-     */
-    private function resolveMediaUrl(mixed $value): string
-    {
-        if (empty($value)) {
-            return '';
-        }
-
-        // If numeric ID, resolve from Media repository
-        if (is_numeric($value)) {
-            $repository = $this->mediaRepository ?? app(MediaRepositoryInterface::class);
-            $media = $repository->find((int) $value);
-            if ($media && $media->path) {
-                return asset('storage/media/'.$media->path);
-            }
-
-            return '';
-        }
-
-        // If string, treat as URL or path
-        return $this->resolveImageUrl((string) $value);
     }
 }

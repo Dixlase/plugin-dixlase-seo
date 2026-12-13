@@ -162,7 +162,8 @@ if (! function_exists('dls_seo_localized_setting')) {
      * nothing binds that contract, and the helper returns the primary
      * value directly.
      *
-     * Intended fields: default_title and default_description. Callers
+     * Intended fields: default_title, default_description and
+     * default_ogp_image_alt. Callers
      * outside this set get the primary value via the same path.
      */
     function dls_seo_localized_setting(string $key): ?string
