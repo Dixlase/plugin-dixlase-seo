@@ -1,6 +1,6 @@
 {
   "name": "plugins/dixlase-seo",
-  "version": "0.2.12-dev",
+  "version": "0.2.13-dev",
   "description": "DixlaseSEO - A custom plugin for Dixlase",
   "type": "module",
   "private": true,
