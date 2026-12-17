@@ -1,6 +1,6 @@
 {
     "algo": "ed25519",
     "key_id": "dixlase-authority-2026",
-    "signature": "FLTGdmAP3Vl4+1+nTuw4bsI5xckFXRtnuiBhgj8NBLOcjdYbe1igWdJ4FZKL2qwyagzIpg5EB7ZkjC1lhjNDAQ==",
-    "signed_at": "2026-12-13T03:38:41+00:00"
+    "signature": "QZHG+6ChP6s6pxjjrxXIuHp3mq2mmXgobNuP5NJv5+yqu8+b1L+uQ83E4GL6Pk36mHi5NLFCD9IyerD6x+atCA==",
+    "signed_at": "2026-12-17T12:27:53+00:00"
 }

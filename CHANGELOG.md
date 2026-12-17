@@ -5,6 +5,28 @@ All notable changes to the Dixlase SEO plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.2.13] — 2026-12-17
+
+Version 0.2.13 is named by the maintainer; it collects every change since 0.2.12 (#97, #98, #99).
+
+### Added
+
+- `og:image:alt` and `twitter:image:alt` describe the image that is shown. A page's own image uses
+  the alternative text saved with the media; the site-wide default image uses the new "default OGP
+  image" alternative text in the base settings first. The tags are left out when there is no text
+  (#98, fixes #95).
+- A Facebook app ID can be set in the base settings, and is output as `fb:app_id` (#98).
+
+### Removed
+
+- The "Title separator" field in the base settings. Nothing read it: the separator in the page title
+  comes from core (#97, fixes #96).
+
+### Development
+
+- The deploy workflow brings the recorded versions in line with the manifests after placing the
+  files (#99).
+
 ## [0.2.12] — 2026-12-13
 
 Version 0.2.12 is named by the maintainer; it collects every change since 0.2.11 (#90, #92).
