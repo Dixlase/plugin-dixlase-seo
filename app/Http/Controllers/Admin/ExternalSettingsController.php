@@ -57,13 +57,13 @@ class ExternalSettingsController extends AdminLoggedInController
      */
     public function show(): View
     {
-        $this->authorizeView('dixlase-seo.external');
+        $this->authorizeView('seo.external');
 
         // Disable the save button for members who may view but not edit this
         // page. Core's <x-admin.save-button> reads the shared `menuEditable`
         // flag (normally set by CheckMenuAccess, which does not run on plugin
         // admin routes), so share it here from the plugin permission.
-        \Illuminate\Support\Facades\View::share('menuEditable', AdminHelper::canEditPluginMenu(self::PLUGIN_SLUG, 'dixlase-seo.external'));
+        \Illuminate\Support\Facades\View::share('menuEditable', AdminHelper::canEditPluginMenu(self::PLUGIN_SLUG, 'seo.external'));
 
         $defaults = config('dixlase_seo', []);
         $settings = DixlaseSeoSetting::getMany($defaults);
@@ -106,7 +106,7 @@ class ExternalSettingsController extends AdminLoggedInController
      */
     public function update(UpdateExternalSettingsRequest $request): RedirectResponse
     {
-        $this->authorizeEdit('dixlase-seo.external');
+        $this->authorizeEdit('seo.external');
 
         // The form-toggle component ships a hidden "0" field alongside the
         // checkbox "1", so the request already carries the correct boolean
