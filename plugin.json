@@ -2,7 +2,7 @@
     "name": "Dixlase SEO",
     "package_name": "dixlase/dixlase-seo",
     "slug": "dixlase-seo",
-    "version": "0.2.15-dev",
+    "version": "0.2.15",
     "description": {
         "en": "SEO optimization plugin for Dixlase. Provides meta tags, OGP, JSON-LD, XML sitemap, and robots.txt management.",
         "ja": "Dixlase用SEO最適化プラグイン。メタタグ、OGP、JSON-LD、XMLサイトマップ、robots.txtの管理機能を提供します。"
@@ -140,8 +140,8 @@
         "middleware": true
     },
     "files": {
-        "CHANGELOG.ja.md": "sha256:3df4f07273592eb215b511d7872d2fc56632ed709c69e0781d31033146d32bb7",
-        "CHANGELOG.md": "sha256:26b67564b1f375f3cd282e722c2d6f77f6c130795dbd893a6a7e610f6af07377",
+        "CHANGELOG.ja.md": "sha256:2727b3296f414c5afcc15a9df88d3345c11317f024bac5e8a27e444b899f6c6f",
+        "CHANGELOG.md": "sha256:f8e73b0a004725b23c1f40ee1708c7b3678b45f54ab859ed9ba6887cec366a69",
         "CONTRIBUTING.ja.md": "sha256:9f42b9eb016487f6df95953ac3ebf7da1661f0f8e5c52f537d7e56c7e54373b9",
         "CONTRIBUTING.md": "sha256:ed2ed0e9f3945bc73649e0e860a68ff5a8770e64e07f902b16ddd11b767e8ef3",
         "COPYRIGHT-POLICY.ja.md": "sha256:70139bae40aecb968249df9cf1362966ac069ee62bb4efb10e1557a16e05c2b2",
@@ -177,7 +177,7 @@
         "app/Services/SeoMetaGenerator.php": "sha256:238f66da5b05bff07c5eab46c31a9cf9554bbc9c353f1d7b9511b52a2ed96491",
         "app/Services/SitemapGenerator.php": "sha256:7220712fd0fb4a8f39f2bb7f233ebbb85df3ebdd9bbd34cffce82dcde9df3acc",
         "app/Support/CanonicalUrl.php": "sha256:37151b341e971c48d92df8359c80a3259f685bf8f0644cd7d9f4de244d1a57ea",
-        "composer.json": "sha256:a924d4c7c3c402b0fcf88efda1aea2fcd3edd183b71bd4c946697094c4f23e73",
+        "composer.json": "sha256:2ad35953c1fea8fd583319b1e6af816ac5a501857fdc6c3659c61aeb106a4355",
         "config/admin.php": "sha256:8d3bbc9fd843b44fc9405dcd556d2a70c095cbb8760e747808bad97acc3652a2",
         "config/admin/database-cleanup.php": "sha256:a953ad3544e730ac4d34dfe5493f04481a00ac00401a74a96fb90005bdae44cd",
         "config/admin/navigation.php": "sha256:3c925689a5ad1ab7aaef649375e3bae2c817304f2fefff8cdc49bbcec9e920f4",
@@ -207,7 +207,7 @@
         "lang/ja/multilingual_types.php": "sha256:3efed21c7aef0b329c279dc3ca22d109f8ca57449a96fe64b4ca4da2a8b46d63",
         "lisence-info.json": "sha256:6dcb829b34af77fa093cca3aba6cdcf54c9120fae5915e04ff213da6988b5bdd",
         "package-lock.json": "sha256:40198c386d48238a01c8d2ad480dcfd792750630f4cc62b03f38b7c47db6c423",
-        "package.json": "sha256:177e0cdf0c581379c3db3d0b228456416f8ef4caf418f1c1b412ac05870db5d3",
+        "package.json": "sha256:e4d2c6fdd754a6e14609fbe69c28eafa1ea49d3ce938be51fa34ec200ece73aa",
         "phpunit.xml": "sha256:ffe4d2ee99b82670f68f9cb98c7f7b36693ce160cfc377e9e023b83c56cc7239",
         "resources/ai/custom-rules-en.md": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "resources/ai/custom-rules-ja.md": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -251,7 +251,7 @@
         "resources/src/js/app.js": "sha256:601929a4eeb3c1577da0ca950b4e1831d34076e5ab08b3c8b2e900b973fc9aea",
         "resources/views/admin/base.blade.php": "sha256:497884ef5211a81c87b2e2724bdfb0e7a52588a4a357626a46b13bb535bf7fe3",
         "resources/views/admin/external.blade.php": "sha256:b4db44d80dbc3d72bc2de2bd20d4bac56cc1694ae2ebf8749335c52c920fc6d5",
-        "resources/views/admin/integrations.blade.php": "sha256:da3f2f3d80a00bb69a03e52d5feadf45deff65d3877c847d83b1e6138153f7a6",
+        "resources/views/admin/integrations.blade.php": "sha256:ac4105f068f2dc3f64afa0b7fb3bcfe79ab7056f1a1aaf6d4f1182e016c828ad",
         "resources/views/admin/sitemap.blade.php": "sha256:7c37c5090a5f5c1c317038af9787d724132a77bfa1dd2acacbf6539cd6328dc3",
         "resources/views/components/editor-section.blade.php": "sha256:2cf9996affa5c58ac5a5ed435ee979ea398684406ca6e1abb469590e72fdb709",
         "resources/views/components/meta-fields.blade.php": "sha256:4828cc92ca36131bbf8dace33b95b356b0f663e351e708318e6d8098e9c09594",
@@ -273,6 +273,7 @@
         "tests/Feature/Services/SeoOgpImageAltAndAppIdTest.php": "sha256:13755dcb4fd43f237a241ecdeb3a5cd2cd187aeff680f74c165ce3963589c354",
         "tests/Unit/ExampleTest.php": "sha256:991cd9d4295e53537d53402fe799c27ae11906bb9db2fa8af7282f4e95c7000f",
         "tests/Unit/Http/Middleware/InjectSeoMetaTagsConsentGateTest.php": "sha256:778c6b68effee991af150e89c45dec014de37dc258c82abc4c33425e34379ba3",
+        "tests/Unit/ModalMagicTest.php": "sha256:0141b6ea41c90007925392905876e8b12b084c2b572f044c0f5bab81f98fd8e8",
         "tests/Unit/Support/CanonicalUrlTest.php": "sha256:5f15c4dac297465453d50cdaccb409cc780c434757111d74e808af6cfe9b6bc4",
         "tests/Unit/VersionManifestConsistencyTest.php": "sha256:d9fa4acfbb86cca37ac3e89dceb7fbd976321d7ef0756b193abb3ab5b41f2244",
         "thumbnail.png": "sha256:bb1fc28af79a8080d02b4c569fba01fcae1ba138f3c5c8a1dcf5c7c172117304",
@@ -280,7 +281,7 @@
     },
     "signing": {
         "algo": "ed25519",
-        "key_id": "dixlase-authority-2026",
-        "signed_at": "2026-12-18T11:23:42+00:00"
+        "key_id": "dixlase-authority-2027",
+        "signed_at": "2026-12-31T16:47:51+00:00"
     }
 }
