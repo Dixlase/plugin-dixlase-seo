@@ -5,6 +5,15 @@ All notable changes to the Dixlase SEO plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.2.15] — 2027-01-01
+
+Version 0.2.15 is named by the maintainer; it collects every change since 0.2.14 (#109).
+
+### Fixed
+
+- The confirmation modal for purging orphaned data on the integrations screen opens under the strict (CSP)
+  Alpine build: the button calls core's `$openModal` magic (#109)
+
 ## [0.2.14] — 2026-12-18
 
 Version 0.2.14 is named by the maintainer; it collects every change since 0.2.13 (#100, #105).
