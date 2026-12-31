@@ -116,7 +116,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             @endif
 
             <button type="button"
-                @click="openModal('purgeOrphansModal')"
+                @click="$openModal('purgeOrphansModal')"
                 class="inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
                 <i class="fas fa-trash mr-2"></i>
                 {{ __('dixlase-seo::admin/dixlase-seo/integrations.purge_orphans_button') }}
