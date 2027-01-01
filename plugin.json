@@ -83,9 +83,12 @@
             "own_tables": true,
             "core_tables": [],
             "core_tables_read": [
-                "media"
+                "media",
+                "role_permission_overrides"
             ],
-            "core_tables_write": []
+            "core_tables_write": [
+                "role_permission_overrides"
+            ]
         },
         "storage": {
             "own_directory": false,

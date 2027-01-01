@@ -36,7 +36,7 @@
 */
 
 return [
-    'dixlase-seo' => [
+    'seo' => [
         '_insert_after' => 'media',
         'text' => 'dixlase-seo::admin/navigation.dixlase-seo.text',
         'icon' => 'fas fa-fw fa-search',

@@ -40,10 +40,16 @@ use App\Enums\MemberRole;
 return [
     // Keys mirror the nav tree in config/admin/navigation.php so the
     // resolver (PermissionRegistry::getDefaultFromNestedArray) can walk them:
-    // top key `dixlase-seo` with a `children` map. Flat dotted keys never
-    // match the walker and silently fall back to ADMIN/ADMIN.
+    // top key `seo` with a `children` map. Flat dotted keys never match the
+    // walker and silently fall back to ADMIN/ADMIN.
+    //
+    // The top key is also what core's route check reads: EnsurePluginAdminAccess
+    // takes the route name after `admin.` (dixlase-seo::admin.seo.sitemap.update
+    // -> seo.sitemap.update) and uses the longest prefix declared here. It used
+    // to be `dixlase-seo`, which no route path starts with, so every SEO route
+    // fell back to ADMIN/ADMIN and role overrides reached only the sidebar.
     'permissions' => [
-        'dixlase-seo' => [
+        'seo' => [
             'children' => [
                 // Basic settings (administrator only)
                 'base' => [
