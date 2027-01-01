@@ -5,6 +5,21 @@ All notable changes to the Dixlase SEO plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.2.16] — 2027-01-02
+
+Version 0.2.16 is named by the maintainer; it collects every change since 0.2.15 (#113).
+
+Upgrading: one migration, `0001_01_01_000003_move_role_overrides_to_route_keys`, moves this plugin's saved role
+overrides from the `dixlase-seo` keys to the `seo` keys on each site; a row already saved under the new key is
+kept (#113). Overrides for the write routes of a screen (for example saving the sitemap settings) take effect
+on Dixlase Core 0.3.14 or later.
+
+### Fixed
+
+- Role overrides saved on the role settings screen now apply to the SEO screens. The role and navigation
+  declarations use the key the routes carry (`seo`), so a route no longer falls back to administrator-only
+  defaults, and the external services screen checks its own key (#113)
+
 ## [0.2.15] — 2027-01-01
 
 Version 0.2.15 is named by the maintainer; it collects every change since 0.2.14 (#109).

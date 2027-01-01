@@ -2,7 +2,7 @@
     "name": "Dixlase SEO",
     "package_name": "dixlase/dixlase-seo",
     "slug": "dixlase-seo",
-    "version": "0.2.16-dev",
+    "version": "0.2.16",
     "description": {
         "en": "SEO optimization plugin for Dixlase. Provides meta tags, OGP, JSON-LD, XML sitemap, and robots.txt management.",
         "ja": "Dixlase用SEO最適化プラグイン。メタタグ、OGP、JSON-LD、XMLサイトマップ、robots.txtの管理機能を提供します。"
@@ -143,8 +143,8 @@
         "middleware": true
     },
     "files": {
-        "CHANGELOG.ja.md": "sha256:2727b3296f414c5afcc15a9df88d3345c11317f024bac5e8a27e444b899f6c6f",
-        "CHANGELOG.md": "sha256:f8e73b0a004725b23c1f40ee1708c7b3678b45f54ab859ed9ba6887cec366a69",
+        "CHANGELOG.ja.md": "sha256:d8a0f254ef83ebdef49c6dd6a0a221021a3c7fac51f054c5338914dac79d21d2",
+        "CHANGELOG.md": "sha256:133c672ecb05760d45bbe7a7644839270d4768851ac17c88f4af3b8a4523f0df",
         "CONTRIBUTING.ja.md": "sha256:9f42b9eb016487f6df95953ac3ebf7da1661f0f8e5c52f537d7e56c7e54373b9",
         "CONTRIBUTING.md": "sha256:ed2ed0e9f3945bc73649e0e860a68ff5a8770e64e07f902b16ddd11b767e8ef3",
         "COPYRIGHT-POLICY.ja.md": "sha256:70139bae40aecb968249df9cf1362966ac069ee62bb4efb10e1557a16e05c2b2",
@@ -160,7 +160,7 @@
         "SECURITY.md": "sha256:07a4dfaccdff21a6a2a7ae01982ca987e95356b7076a5c86455ea39ad7695038",
         "app/Helpers/DixlaseSeoHelpers.php": "sha256:cd068040edf8bf0a9e3e6a9b31fc87ccb0b2fa2ac3708e787207874c30fcb71b",
         "app/Http/Controllers/Admin/BaseSettingsController.php": "sha256:42befeac10c27c8ea569e0e1d0f60a0aab76ef124c39d12e0727c9eb35684a88",
-        "app/Http/Controllers/Admin/ExternalSettingsController.php": "sha256:a2aa5a01ffe2deccfd64725d476dd02b8b4f570c4a714e8d66910bbb38675548",
+        "app/Http/Controllers/Admin/ExternalSettingsController.php": "sha256:1832eb15597e2f7c49130c70cd6cc92bc0abee82d503418c1ec3b5c02a905ae8",
         "app/Http/Controllers/Admin/IntegrationsController.php": "sha256:97f35dda166ba10906717c4deee87d72ccdc886cb3ad3078277676c5eaf7bbbd",
         "app/Http/Controllers/Admin/SitemapSettingsController.php": "sha256:bb9db3d37dd806490829e435c8da3289f8780897ee9bc5ab2f1f6ef7f05625d0",
         "app/Http/Controllers/RobotsTxtController.php": "sha256:5888417ba28ecfd197e4d207cad54ecd916400269235f224899de851bab5baf0",
@@ -180,14 +180,15 @@
         "app/Services/SeoMetaGenerator.php": "sha256:238f66da5b05bff07c5eab46c31a9cf9554bbc9c353f1d7b9511b52a2ed96491",
         "app/Services/SitemapGenerator.php": "sha256:7220712fd0fb4a8f39f2bb7f233ebbb85df3ebdd9bbd34cffce82dcde9df3acc",
         "app/Support/CanonicalUrl.php": "sha256:37151b341e971c48d92df8359c80a3259f685bf8f0644cd7d9f4de244d1a57ea",
-        "composer.json": "sha256:2ad35953c1fea8fd583319b1e6af816ac5a501857fdc6c3659c61aeb106a4355",
+        "composer.json": "sha256:a57738fed533ddb40d9f9ea5307a8716c35dd5937091b287ab1dc8681489b22b",
         "config/admin.php": "sha256:8d3bbc9fd843b44fc9405dcd556d2a70c095cbb8760e747808bad97acc3652a2",
         "config/admin/database-cleanup.php": "sha256:a953ad3544e730ac4d34dfe5493f04481a00ac00401a74a96fb90005bdae44cd",
-        "config/admin/navigation.php": "sha256:3c925689a5ad1ab7aaef649375e3bae2c817304f2fefff8cdc49bbcec9e920f4",
-        "config/admin/roles.php": "sha256:1c94d49135e0c477ab93d78cd8b54a08fee688151a160feda9e789f2be7bc54e",
+        "config/admin/navigation.php": "sha256:dd5fc2620ea74c65ad13a8c2325ab832304c7b4f384af93da964e5ce8c5a24b6",
+        "config/admin/roles.php": "sha256:66df78c1cb4a91d4783e7c3090f01ccb9f1765bef78544168de78f0169fb65a9",
         "config/dixlase_seo.php": "sha256:5ce842480cacc96a9a635648204aca8db2399408cb66873389926bbf2fd3ab4e",
         "database/migrations/0001_01_01_000001_create_dls_plg_dixlase_seo_settings_table.php": "sha256:0e7377a660dad06db2f7131e387735a406af6dbad5b39756a8c2a4e76bb4835b",
         "database/migrations/0001_01_01_000002_create_dls_plg_dixlase_seo_meta_table.php": "sha256:c6d40866b6cff172d13be353214ab06e0ca8069b6c6ac5ef4d0ff93606353d70",
+        "database/migrations/0001_01_01_000003_move_role_overrides_to_route_keys.php": "sha256:21f6a3fba55b5725918be12295201b587626aa66fe6ec7b99917cf2139f7db5f",
         "database/seeders/DatabaseSeeder.php": "sha256:2f50e51f1b269f877879b99fbbd77ab8330e8e97936f90c3b15ea1b7e55526c3",
         "docs/admin-config.md": "sha256:58eb525884cd915d9d1aaf12efc0b7b8c11a5e6e9a7efd33421e04506f828840",
         "lang/en/admin.php": "sha256:f69fe7e7669844216f5b2c279f36613ebd24dbe415083ae360ad5fa8a61c348e",
@@ -210,7 +211,7 @@
         "lang/ja/multilingual_types.php": "sha256:3efed21c7aef0b329c279dc3ca22d109f8ca57449a96fe64b4ca4da2a8b46d63",
         "lisence-info.json": "sha256:6dcb829b34af77fa093cca3aba6cdcf54c9120fae5915e04ff213da6988b5bdd",
         "package-lock.json": "sha256:40198c386d48238a01c8d2ad480dcfd792750630f4cc62b03f38b7c47db6c423",
-        "package.json": "sha256:e4d2c6fdd754a6e14609fbe69c28eafa1ea49d3ce938be51fa34ec200ece73aa",
+        "package.json": "sha256:9a6572e3b9b4a61b84b3137d19a6e2a38d82827afab40dc0cc18e62ce55edd9b",
         "phpunit.xml": "sha256:ffe4d2ee99b82670f68f9cb98c7f7b36693ce160cfc377e9e023b83c56cc7239",
         "resources/ai/custom-rules-en.md": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "resources/ai/custom-rules-ja.md": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -263,6 +264,7 @@
         "scripts/bump-version.php": "sha256:12da334c5de719d2e3ee54647df5e5409072b7576967ba1bdeeeb966da8983f8",
         "tests/Feature/Admin/AdminGetRoutesSmokeTest.php": "sha256:ae3299b02aeb5b5f1530072050c6d09ba21e4b1059ba629369d7c957f8a50b27",
         "tests/Feature/Admin/DixlaseSeoAdminSettingsTest.php": "sha256:52cc3e88b89e3db04a33adc225d3b078df9ab4686b240a7f1673ca8a3f46c937",
+        "tests/Feature/Admin/RoutePermissionKeyTest.php": "sha256:cb6d1a1ee32636b295e6c3ac2679ddc51b9bc91306782638bbfc4d2c012d1169",
         "tests/Feature/Components/EditorSectionTest.php": "sha256:234f4dab5d8da1692fce0d5ef47cf7bca2fe9029136e403aeef6661d4bb2e149",
         "tests/Feature/Controllers/RobotsTxtControllerTest.php": "sha256:0cd5032358714a715f40f38ea4fdd8f12af317a7277861115dbfe67fefa071cd",
         "tests/Feature/Controllers/SitemapControllerTest.php": "sha256:2131fdc063814698fb8894735594479c6b68a1f458fb2e47fbb53e90b8228fd6",
@@ -285,6 +287,6 @@
     "signing": {
         "algo": "ed25519",
         "key_id": "dixlase-authority-2027",
-        "signed_at": "2026-12-31T16:47:51+00:00"
+        "signed_at": "2027-01-01T18:06:40+00:00"
     }
 }
